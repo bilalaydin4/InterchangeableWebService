@@ -9,7 +9,7 @@ import SwiftUI
 
 struct ContentView: View {
     
-   @ObservedObject var userListViewModel = UserListViewModel()
+    @ObservedObject var userListViewModel = UserListViewModel(service: WebService())
     
     var body: some View {
         NavigationStack {
@@ -35,7 +35,7 @@ struct ContentView: View {
             }.navigationTitle("InterchangeableService").font(.headline)
             
             .task {
-                await userListViewModel.downloadUsers(url: "https://jsonplaceholder.typicode.com/users")
+                await userListViewModel.downloadUsers()
                 print(userListViewModel.userList[0].name)
             }
             

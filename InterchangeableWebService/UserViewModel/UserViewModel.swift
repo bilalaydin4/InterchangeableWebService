@@ -11,13 +11,33 @@ import Combine
 
 class UserListViewModel : ObservableObject{
     
+    
+    
     @Published var userList = [UserViewModel]()
     
-    let webService = WebService()
+    //let webService = WebService()
     
-    func downloadUsers(url: String) async{
+    private var service: NetworkService
+    
+    init(service: NetworkService){
+        self.service = service
+    }
+    
+ 
+    
+    func downloadUsers() async{
+        
+        
+        var resource = ""
+        
+        if service.type == "LocalService"{
+            resource = "users"
+        }else {
+            resource = Constans.Urls.userExtenion
+        }
+        
         do {
-            let users = try await webService.downloadUsers(resource: url)
+            let users = try await service.downloadUsers(resource: resource)
             self.userList = users.map(UserViewModel.init)
         }catch {
             print(error.localizedDescription)

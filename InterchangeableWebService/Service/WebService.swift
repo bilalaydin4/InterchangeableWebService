@@ -14,7 +14,9 @@ enum NetworkError : Error {
 }
 
 
-class WebService {
+class WebService: NetworkService {
+    var type: String = "WebService"
+    
     
     func downloadUsers(resource: String) async throws -> [UserM] {
         
